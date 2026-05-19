@@ -1,0 +1,65 @@
+@import './base.css';
+
+/* Full-bleed app shell (avoid constraining #app to a grid column) */
+#app {
+  min-height: 100vh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+/* Soft mesh background (no warm spray layers) */
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(20, 184, 166, 0.18), transparent 55%),
+    radial-gradient(700px 400px at 50% 100%, rgba(13, 148, 136, 0.08), transparent 45%),
+    var(--color-background);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(1000px 500px at 12% -5%, rgba(20, 184, 166, 0.12), transparent 55%),
+      radial-gradient(600px 360px at 50% 100%, rgba(13, 148, 136, 0.06), transparent 45%),
+      var(--color-background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Route transition (used in App.vue <Transition name="hp-page">) */
+.hp-page-enter-active,
+.hp-page-leave-active {
+  transition:
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hp-page-enter-from {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+}
+.hp-page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-page-enter-active,
+  .hp-page-leave-active {
+    transition: opacity 0.15s ease;
+  }
+  .hp-page-enter-from,
+  .hp-page-leave-to {
+    transform: none;
+  }
+}
